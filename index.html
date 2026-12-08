@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://script.google.com https://*.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#B84A08">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AmbuLog">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>AmbuLog - Jurnal Ambulans</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#view">Lewati ke konten</a>
+<header id="appbar" class="appbar" hidden>
+  <img class="appbar__logo" src="icons/logo-96.png" alt="" width="40" height="40">
+  <div class="appbar__title"><strong>AmbuLog</strong><span>Rescue Medika</span></div>
+  <span id="netbadge" class="chip chip--warn" hidden>Offline</span>
+  <button id="menuBtn" class="btn btn--ghost" type="button" aria-haspopup="dialog">Menu</button>
+</header>
+<div id="banners" class="banners"></div>
+<main id="view" class="view" tabindex="-1"><p class="muted pad">Memuat aplikasi...</p></main>
+<nav id="nav" class="nav" aria-label="Navigasi utama" hidden></nav>
+<div id="toasts" class="toasts"></div>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+<dialog id="dlg" class="dlg" aria-labelledby="dlgTitle"></dialog>
+<noscript><p class="pad">AmbuLog memerlukan JavaScript. Aktifkan JavaScript pada peramban Anda.</p></noscript>
+<script src="config.js"></script>
+<script src="js/core.js"></script>
+<script src="js/screens.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
