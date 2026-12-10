@@ -90,7 +90,7 @@ h2 { font-size: 1.1rem; margin: 0 0 8px; }
 .banner .btn { min-height: 44px; margin-top: 6px; }
 .toasts { position: fixed; left: 12px; right: 12px; bottom: calc(80px + env(safe-area-inset-bottom)); z-index: 60; display: grid; gap: 8px; pointer-events: none; }
 .toast { background: var(--text); color: var(--bg); padding: 12px 14px; border-radius: 12px; font-weight: 600; }
-.toast--bad { background: var(--danger); color: #fff; }
+.toast--bad { background: var(--danger-bg); color: var(--danger); border: 2px solid var(--danger); }
 .dlg { width: min(560px, 94vw); max-height: 90vh; max-height: 90dvh; overflow: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--text); padding: 16px; }
 .dlg::backdrop { background: rgba(0, 0, 0, .55); }
 .dlg__foot { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 12px; }
@@ -121,4 +121,6 @@ h2 { font-size: 1.1rem; margin: 0 0 8px; }
 }
 
 .field input[type="checkbox"] { width: 24px; min-height: 24px; accent-color: var(--brand); }
-.field label:has(+ input[type="checkbox"]) { display: inline-block; margin-right: 8px; }
+.field--check label.check { display: flex; align-items: center; gap: 10px; min-height: 48px; margin: 0; font-weight: 600; cursor: pointer; }
+.field--check input { flex: none; }
+@media (max-width: 480px) { .two--stack { grid-template-columns: 1fr; } }

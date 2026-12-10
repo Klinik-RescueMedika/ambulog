@@ -60,7 +60,9 @@
   App.say = function (msg) { var l = App.$('live'); l.textContent = ''; setTimeout(function () { l.textContent = msg; }, 50); };
   App.toast = function (msg, bad) {
     var t = h('div', { class: 'toast' + (bad ? ' toast--bad' : ''), role: bad ? 'alert' : 'status', text: msg });
-    App.$('toasts').appendChild(t);
+    var box = App.$('toasts');
+    box.appendChild(t);
+    while (box.children.length > 2) box.removeChild(box.firstChild);
     App.say(msg);
     setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, bad ? 6000 : 3500);
   };
@@ -136,6 +138,10 @@
     var box = App.clear(App.$('banners'));
     var nb = App.$('netbadge');
     if (nb) nb.hidden = w.navigator.onLine;
+    if (App.pendingUpdate) {
+      box.appendChild(h('div', { class: 'banner', role: 'status' }, ['Versi baru tersedia. ',
+        h('button', { class: 'btn', type: 'button', onclick: App.pendingUpdate }, 'Muat ulang')]));
+    }
     if (!App.user) return;
     var q = App.queue.mine();
     var failed = q.filter(function (x) { return x.error; }).length;
@@ -188,10 +194,13 @@
     } else {
       attrs.type = o.type || 'text'; input = h('input', attrs);
     }
+    var note = [h('div', { class: 'hint', id: o.id + '-d', text: o.hint || '' }), h('div', { class: 'err', id: o.id + '-e', 'aria-live': 'polite' })];
+    if (o.type === 'checkbox') {
+      var row = h('label', { class: 'check', for: o.id }, [input, h('span', { text: o.label })]);
+      return { wrap: h('div', { class: 'field field--check' }, [row].concat(note)), input: input };
+    }
     var label = h('label', { for: o.id }, [o.label, o.required ? h('span', { class: 'req', 'aria-hidden': 'true' }, ' *') : null]);
-    var wrap = h('div', { class: 'field' }, [label, input, h('div', { class: 'hint', id: o.id + '-d', text: o.hint || '' }),
-      h('div', { class: 'err', id: o.id + '-e', 'aria-live': 'polite' })]);
-    return { wrap: wrap, input: input };
+    return { wrap: h('div', { class: 'field' }, [label, input].concat(note)), input: input };
   };
   App.fieldError = function (scope, id, msg) {
     var inp = scope.querySelector('#' + id);
@@ -311,6 +320,8 @@
     w.addEventListener('offline', App.refreshBanners);
     w.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); App.deferredInstall = e; });
     if ('serviceWorker' in w.navigator) {
+      var reloading = false;
+      w.navigator.serviceWorker.addEventListener('controllerchange', function () { if (reloading) w.location.reload(); });
       w.navigator.serviceWorker.register('sw.js').then(function (reg) {
         if (!reg) return;
         reg.addEventListener('updatefound', function () {
@@ -318,8 +329,8 @@
           if (!nw) return;
           nw.addEventListener('statechange', function () {
             if (nw.state === 'installed' && w.navigator.serviceWorker.controller) {
-              App.$('banners').appendChild(h('div', { class: 'banner', role: 'status' }, ['Versi baru tersedia. ',
-                h('button', { class: 'btn', type: 'button', onclick: function () { nw.postMessage('SKIP_WAITING'); w.location.reload(); } }, 'Muat ulang')]));
+              App.pendingUpdate = function () { reloading = true; nw.postMessage('SKIP_WAITING'); };
+              App.refreshBanners();
             }
           });
         });

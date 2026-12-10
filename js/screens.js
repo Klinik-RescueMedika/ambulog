@@ -213,7 +213,7 @@
     var msel = h('input', { id: 'fMon', type: 'month', value: month, 'aria-label': 'Filter bulan' });
     var listBox = h('div', {});
     var qBox = h('div', {});
-    view.appendChild(h('div', { class: 'two' }, [h('div', { class: 'field' }, [vsel]), h('div', { class: 'field' }, [msel])]));
+    view.appendChild(h('div', { class: 'two two--stack' }, [h('div', { class: 'field' }, [vsel]), h('div', { class: 'field' }, [msel])]));
     view.appendChild(qBox);
     view.appendChild(listBox);
 
@@ -292,7 +292,7 @@
     var vsel = h('select', { id: 'rVeh', 'aria-label': 'Ambulans' });
     var msel = h('input', { id: 'rMon', type: 'month', value: App.today().slice(0, 7), 'aria-label': 'Bulan' });
     var out = h('div', {});
-    var bar = h('div', { class: 'two noprint' }, [h('div', { class: 'field' }, [vsel]), h('div', { class: 'field' }, [msel])]);
+    var bar = h('div', { class: 'two two--stack noprint' }, [h('div', { class: 'field' }, [vsel]), h('div', { class: 'field' }, [msel])]);
     var printBtn = h('button', { class: 'btn btn--primary noprint', type: 'button', hidden: true, onclick: function () { w.print(); } }, 'Cetak / Simpan PDF');
     view.appendChild(bar); view.appendChild(printBtn); view.appendChild(out);
 
@@ -315,7 +315,7 @@
         tbody.appendChild(h('tr', {}, [h('th', { colspan: 2, text: 'TOTAL (' + r.count + ' entri)' }), h('th', { class: 'num', colspan: 2, text: App.num(r.totals.jarak) + ' km' }),
           h('th', { class: 'num', text: App.num(r.totals.liter, 2) + ' L / ' + App.rp(r.totals.rp) }), h('th', { text: '' })]));
         out.appendChild(h('article', { class: 'paper' }, [h('h2', { text: 'JURNAL PEMAKAIAN KENDARAAN AMBULAN' }), h('h2', { text: cfg.ORG_1 || '' }), h('h2', { text: cfg.ORG_2 || '' }), meta,
-          h('div', { class: 'table-wrap' }, h('table', {}, [h('thead', {}, h('tr', {}, [th('TGL'), th('PENGGUNAAN'), th('KM AWAL'), th('KM AKHIR'), th('PEMBELIAN BBM (Liter/Rp)'), th('PENANGGUNG JAWAB')])), tbody]))]));
+          h('div', { class: 'table-wrap', tabindex: '0', role: 'region', 'aria-label': 'Tabel laporan; geser untuk melihat kolom lain' }, h('table', {}, [h('thead', {}, h('tr', {}, [th('TGL'), th('PENGGUNAAN'), th('KM AWAL'), th('KM AKHIR'), th('PEMBELIAN BBM (Liter/Rp)'), th('PENANGGUNG JAWAB')])), tbody]))]));
         printBtn.hidden = false;
       }, function (e) { App.clear(out); out.appendChild(h('div', { class: 'card', role: 'alert' }, [h('p', { text: e.message }), h('button', { class: 'btn', type: 'button', onclick: load }, 'Coba lagi')])); });
     }
