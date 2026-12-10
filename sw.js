@@ -1,5 +1,5 @@
 /* Service worker AmbuLog: cache cangkang aplikasi; permintaan lintas-origin (API) tidak pernah disentuh. */
-var CACHE = 'ambulog-v1.0.0';
+var CACHE = 'ambulog-v1.0.1';
 var SHELL = ['./', './index.html', './styles.css', './js/core.js', './js/screens.js', './js/admin.js',
   './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/logo-96.png'];
 
